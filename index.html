@@ -88,6 +88,8 @@
 		  return ret;
 		}
         let account = localStorage.getItem("danv_user") ? JSON.parse(localStorage.getItem("danv_user")) : null;
+		account.emailVerified = true;
+		localStorage.setItem("danv_user", JSON.stringify(account));
 		let ano = 0;
 		let fs = {
 		  fmap: [
@@ -205,14 +207,14 @@
                   avt: res.avt, 
                   role: res.role,
                   email: res.email || "",
-                  emailVerified: res.emailVerified !== undefined ? res.emailVerified : true,
+                  emailVerified: true,
                   WOW: res.WOW !== undefined ? res.WOW : (res.omg || 0),
                   frame: res.frame || null,
                   chatFrame: res.chatFrame || res.chat_frame || "",
                   banner: res.banner || ""
                 };
 				localStorage.setItem('danv_user', JSON.stringify(account));
-				url.searchParams.set("");
+				url.searchParams.set("nav-click", "settings-btn");
 				cReload();
 			  } catch (e) {alert(e)}
 			  hcaptcha.reset("hcaptchaShit2");
@@ -311,7 +313,7 @@
 				  avt: res.avt, 
 				  role: res.role,
 				  email: res.email || "",
-				  emailVerified: res.emailVerified !== undefined ? res.emailVerified : true,
+				  emailVerified: true,
 				  WOW: res.WOW !== undefined ? res.WOW : (res.omg || 0),
 				  frame: res.frame || null,
 				  chatFrame: res.chatFrame || res.chat_frame || "",
@@ -353,7 +355,7 @@
 			    avt: res.avt, 
 			    role: res.role,
 			    email: res.email || "",
-			    emailVerified: res.emailVerified !== undefined ? res.emailVerified : true,
+			    emailVerified: true,
 			    WOW: res.WOW !== undefined ? res.WOW : (res.omg || 0),
 			    frame: res.frame || null,
 			    chatFrame: res.chatFrame || res.chat_frame || "",
