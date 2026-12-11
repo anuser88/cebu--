@@ -146,13 +146,13 @@
 			  }
 		      let hcaptchaToken = document.querySelector('#hcaptchaShit [name="h-captcha-response"]')?.value;
 			  document.getElementById('verify-shit').remove();
-              fetchRetry("https://turboshare.org.uk/api/store/daily", {
+              fetchRetry(`https://turboshare.org.uk/api/store/daily?username=${account.username}`, {
                 "headers": {
                   "x-client-type": "StudioDANV-Web"
                 },
                 "body": JSON.stringify({
                   username: account.username,
-                  sessionToken: account.sessionToken,
+                  sessionToken: "__app_token__",
                   type: t,
 			      hcaptchaToken
                 }),
