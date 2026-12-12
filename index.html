@@ -87,7 +87,7 @@
 		  poolI%=accPool.length;
 		  return ret;
 		}
-        let account = localStorage.getItem("danv_user") ? JSON.parse(localStorage.getItem("danv_user")) : null;
+        let account = localStorage.getItem("danv_user") ? JSON.parse(localStorage.getItem("danv_user")) : {};
 		account.emailVerified = true;
 		localStorage.setItem("danv_user", JSON.stringify(account));
 		let ano = 0;
